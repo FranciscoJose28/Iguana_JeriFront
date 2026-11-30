@@ -10,7 +10,7 @@ import { useEffect } from "react";
 const SiteLayout = ({ children }) => {
     const router = useRouter();
 
-    initMercadoPago('TEST-78e1deb5-3aa3-4508-96cc-b3fe9bde2c6a', {
+    initMercadoPago('APP_USR-34ba713d-89d6-4a91-96c0-e8c5f42c61ee', {
         locale: "pt-BR",
     })
     useEffect(() => {
