@@ -26,6 +26,6 @@ const SiteLayout = ({ children }) => {
             <Footer />
         </>
     );
-}
+};
 
 export default SiteLayout;
