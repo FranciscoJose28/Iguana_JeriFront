@@ -21,7 +21,7 @@ const NextArrow = (props) => {
 };
 
 const Banner = () => {
-  const { data: banners } = useBuscarBanners();
+  const { data: banners, isFetched } = useBuscarBanners();
   return (
     <ConfigProvider
       theme={{
@@ -34,7 +34,7 @@ const Banner = () => {
       }}
     >
       <Carousel autoplay={{ dotDuration: true }} autoplaySpeed={4000} arrows prevArrow={<PrevArrow />} nextArrow={<NextArrow />} >
-        {(banners || []).map((banner) => (
+        {isFetched && banners.length > 0 && (banners).map((banner) => (
           <img
             key={banner.id}  
             className="w-full object-cover"

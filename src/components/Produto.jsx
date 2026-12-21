@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useContext, useEffect, useState } from "react";
 import { BiMinus, BiPlus, BiShoppingBag } from "react-icons/bi";
 import { CarrinhoContext } from '@/contexts/CarrinhoContext';
-import { useBuscarProduto } from '@/hooksprodutoHooks';
+import { useBuscarProduto } from '@/hooks/produtoHooks';
 
 
 const Produto = ({ id, nome, descricao, tamanho, peso, cor, valor, estoque, id_categoria, desconto, categoria, produto_imagem }) => {
@@ -12,7 +12,6 @@ const Produto = ({ id, nome, descricao, tamanho, peso, cor, valor, estoque, id_c
     const [manequim, setManequim] = useState("")
     const { mutateAsync: buscarProduto } = useBuscarProduto();
     const { carrinho, setCarrinho } = useContext(CarrinhoContext)
-    const [imagemSelecionada, setImagemSelecionada] = useState(null);
     const [produto, setProduto] = useState(null);
     const [token, setToken] = useState(null);
     const [usuario, setUsuario] = useState(null);
@@ -69,7 +68,6 @@ const Produto = ({ id, nome, descricao, tamanho, peso, cor, valor, estoque, id_c
         buscarProduto(id, {
             onSuccess: (resposta) => {
                 setProduto(resposta)
-                setImagemSelecionada(resposta?.produto_imagem[0]?.imagem)
             }
         })
     }, [])
@@ -78,16 +76,18 @@ const Produto = ({ id, nome, descricao, tamanho, peso, cor, valor, estoque, id_c
         <div className="mb-10 group">
             <div className="mb-6">
                 <div className="relative w-full h-40 lg:h-80">
-                    <a href={`/produto/${id}`}>
-                        <Image
-                            src={produto_imagem[0].imagem}
-                            alt={nome}
-                            fill
-                            priority={false}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
-                            className="rounded object-cover"
-                        />
-                    </a>
+                    {produto_imagem?.[0]?.imagem && (
+                        <a href={`/produto/${id}`}>
+                            <Image
+                                src={produto_imagem[0].imagem}
+                                alt={nome}
+                                fill
+                                priority={false}
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
+                                className="rounded object-cover"
+                            />
+                        </a>
+                    )}
                 </div>
                 <h3 className="h-12 text-center uppercase mt-3 line-clamp-2 text-slate-800">{nome}</h3>
                 <h3 className="text-center text-2xl mt-3 text-black font-bold">R${valor.toFixed(2)}</h3>
