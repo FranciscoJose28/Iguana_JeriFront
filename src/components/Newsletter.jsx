@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
 
 const testimonials = [
@@ -21,6 +21,7 @@ const testimonials = [
 const Newsletter = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
+    const touchStartX = useRef(null);
 
     useEffect(() => {
         if (isPaused) return undefined;
@@ -42,16 +43,40 @@ const Newsletter = () => {
         setCurrentSlide((slide) => (slide + 1) % testimonials.length);
     };
 
+    const handleTouchStart = (event) => {
+        touchStartX.current = event.touches[0].clientX;
+        setIsPaused(true);
+    };
+
+    const handleTouchEnd = (event) => {
+        if (touchStartX.current === null) return;
+
+        const distance = touchStartX.current - event.changedTouches[0].clientX;
+        touchStartX.current = null;
+
+        if (Math.abs(distance) > 50) {
+            distance > 0 ? nextSlide() : previousSlide();
+        }
+
+        setIsPaused(false);
+    };
+
     return (
         <div className="flex flex-col items-center justify-center py-28 px-4 lg:px-30">
             <h2 className="text-2xl font-semibold text-slate-700 mb-10">Depoimentos</h2>
 
             <div
-                className="relative w-full max-w-4xl overflow-hidden"
+                className="relative w-full max-w-4xl overflow-hidden touch-pan-y"
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
                 onFocus={() => setIsPaused(true)}
                 onBlur={() => setIsPaused(false)}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                onTouchCancel={() => {
+                    touchStartX.current = null;
+                    setIsPaused(false);
+                }}
             >
                 <div
                     className="flex transition-transform duration-500 ease-in-out"
