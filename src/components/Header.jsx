@@ -12,6 +12,7 @@ import {
 } from "react-icons/bi";
 import { AiOutlineUser } from "react-icons/ai";
 import LogoMaior from "@/assets/LogoMaior.svg";
+import LogoMenor from "@/assets/LogoMenor.png";
 import Image from "next/image";
 import { useContext, useEffect, useRef, useState } from "react";
 import Carrinho from "./Carrinho";
@@ -44,9 +45,15 @@ const Header = () => {
   const loginRef = useRef(null);
   const [mounted, setMounted] = useState(false);
   const [ menu, setMenu ] = useState(false);
+  const [openDrawerMenu, setOpenDrawerMenu] = useState(null);
 
   function mostrarCarrinho() {
     setMostrarGaveta(true);
+  }
+
+  function fecharDrawer() {
+    setMenu(false);
+    setOpenDrawerMenu(null);
   }
 
   function pesquisar(palavra) {
@@ -122,8 +129,8 @@ const Header = () => {
       <header className="items-center z-10 w-full bg-white border-b border-black/15 flex justify-between py-4 px-4 lg:px-30 fixed top-0 left-0">
         <nav className="flex items-center gap-10">
           <div className="flex items-center gap-3">
-            <LuMenu size={22} onClick={() => setMenu(true)}/>
-            <Image className="h-[50px]" src={LogoMaior} alt="Iguana Jeri" />
+              {/* <Image src={LogoMenor} alt="Iguana Jeri" className="h-12.5 w-10"/> */}
+            <Image className="h-11 lg:h-15" src={LogoMaior} alt="Iguana Jeri" />
           </div>
           <ul className="gap-6 *:font-semibold *:text-slate-600 hidden lg:flex">
             <li className="group relative after:w-full after:h-1 after:bg-transparent hover:after:bg-verde after:duration-200 after:bottom-0 after:left-0 after:absolute after:rounded-t-md">
@@ -198,7 +205,7 @@ const Header = () => {
             )}
           </div>
 
-          <div className="relative hidden lg:block" ref={loginRef}>
+          <div className="relative hidde lg:block" ref={loginRef}>
             <Tooltip title="Meu perfil">
               {usuario ? (
                 <div
@@ -217,9 +224,9 @@ const Header = () => {
             </Tooltip>
 
             <div
-              className={`absolute top-full right-1/2 translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
+              className={`absolute top-full right-1/2 translate-x-23 lg:translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
             >
-              <div className="absolute -top-3 right-5 w-6 h-6 bg-white border-l border-t border-black/10 rotate-45"></div>
+              <div className="absolute -top-3 right-20 lg:right-5 w-6 h-6 bg-white border-l border-t border-black/10 rotate-45"></div>
 
               {usuario ? (
                 <div className="w-70 p-1">
@@ -386,6 +393,8 @@ const Header = () => {
             )}
           </div>
 
+          <LuMenu size={22} onClick={() => setMenu(true)}/>
+
           {usuario ? (
             <a href="/meu-perfil/favoritos" className="hidden lg:block">
               <Tooltip title="Wishlist">
@@ -412,39 +421,80 @@ const Header = () => {
         <Carrinho />
       </div>
 
-      <Drawer open={menu} onClose={() => setMenu(false)} placement="left">
+      <Drawer
+        open={menu}
+        onClose={fecharDrawer}
+        placement="left"
+      >
         <ul className="*:font-semibold *:text-slate-600 *:border-b *:border-slate-200">
             <li className="group relative after:w-full after:h-1 after:bg-transparent hover:after:bg-verde after:duration-200 after:bottom-0 after:left-0 after:absolute after:rounded-t-md">
-              <a href="/" className="leading-10 block">
+              <a href="/" className="leading-10 text-black! uppercase block">
                 Início
               </a>
             </li>
             <li className="group relative after:w-full after:h-1 after:bg-transparent hover:after:bg-verde after:duration-200 after:bottom-0 after:left-0 after:absolute after:rounded-t-md">
-              <a href="/" className="leading-10 block">
+              <button
+                type="button"
+                aria-expanded={openDrawerMenu === "biquinis"}
+                onClick={() =>
+                  setOpenDrawerMenu((current) =>
+                    current === "biquinis" ? null : "biquinis"
+                  )
+                }
+                className="flex w-full justify-between items-center leading-10 text-black! uppercase"
+              >
                 Biquínis
-                <LuChevronDown />
-              </a>
-              <div className="fixed left-0 top-[86px] bg-white w-full px-30 py-5 flex flex-col gap-2 invisible opacity-0 group-hover:visible group-hover:opacity-100 duration-200">
-                <a href="/produtos?cat=Biquini">Sutiãs</a>
-                <a href="">Calcinhas</a>
-                <a href="">Conjuntos</a>
+                <LuChevronDown
+                  size={20}
+                  className={`duration-200 ${
+                    openDrawerMenu === "biquinis" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <div
+                className={`flex-col gap-2 px-4 pb-4 ${
+                  openDrawerMenu === "biquinis" ? "flex" : "hidden"
+                }`}
+              >
+                <a href="/produtos?cat=Biquini" className="text-slate-600! uppercase" onClick={fecharDrawer}>Sutiãs</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Calcinhas</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Conjuntos</a>
               </div>
             </li>
             <li className="group relative after:w-full after:h-1 after:bg-transparent hover:after:bg-verde after:duration-200 after:bottom-0 after:left-0 after:absolute after:rounded-t-md">
-              <a href="/" className="leading-10 block">
+              <button
+                type="button"
+                aria-expanded={openDrawerMenu === "roupas"}
+                onClick={() =>
+                  setOpenDrawerMenu((current) =>
+                    current === "roupas" ? null : "roupas"
+                  )
+                }
+                className="flex w-full justify-between items-center leading-10 text-black! uppercase"
+              >
                 Roupas
-              </a>
-              <div className="fixed left-0 top-[86px] bg-white w-full px-30 py-5 flex flex-col gap-2 invisible opacity-0 group-hover:visible group-hover:opacity-100 duration-200">
-                <a href="">Shorts</a>
-                <a href="">Calças</a>
-                <a href="">Chamise</a>
-                <a href="">Macacão</a>
-                <a href="">Blusa UV</a>
-                <a href="/produtos?cat=Saída de banho">Saídas</a>
+                <LuChevronDown
+                  size={20}
+                  className={`duration-200 ${
+                    openDrawerMenu === "roupas" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              <div
+                className={`flex-col gap-2 px-4 pb-4 ${
+                  openDrawerMenu === "roupas" ? "flex" : "hidden"
+                }`}
+              >
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Shorts</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Calças</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Chamise</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Macacão</a>
+                <a href="" className="text-slate-600! uppercase" onClick={fecharDrawer}>Blusa UV</a>
+                <a href="/produtos?cat=Saída de banho" className="text-slate-600! uppercase" onClick={fecharDrawer}>Saídas</a>
               </div>
             </li>
             <li className="group relative after:w-full after:h-1 after:bg-transparent hover:after:bg-verde after:duration-200 after:bottom-0 after:left-0 after:absolute after:rounded-t-md">
-              <a href="/produtos?cat=Maiô" className="leading-10 block">
+              <a href="/produtos?cat=Maiô" className="leading-10 text-black! uppercase block">
                 Maiôs
               </a>
             </li>

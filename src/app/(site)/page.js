@@ -8,8 +8,8 @@ import { BiLogoWhatsapp } from "react-icons/bi";
 const Inicio = () => {
     return (
         <>
-            <Banner/>
-            <Produtos/>
+            {/* <Banner/> */}
+            {/* <Produtos/> */}
             <Instagram/>
             <Newsletter/>
             <div className="fixed right-4 bottom-4 ">
