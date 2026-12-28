@@ -46,6 +46,7 @@ const Header = () => {
   const [mounted, setMounted] = useState(false);
   const [ menu, setMenu ] = useState(false);
   const [openDrawerMenu, setOpenDrawerMenu] = useState(null);
+  const [temMouse, setTemMouse] = useState(false);
 
   function mostrarCarrinho() {
     setMostrarGaveta(true);
@@ -401,7 +402,7 @@ const Header = () => {
 
           {usuario ? (
             <a href="/meu-perfil/favoritos" className="hidden lg:block">
-              <Tooltip title="Wishlist">
+              <Tooltip title={temMouse ? "Wishlist" : ""}>
                 <BiHeart
                   size={24}
                   className="hover:text-verde duration-200 cursor-pointer"
