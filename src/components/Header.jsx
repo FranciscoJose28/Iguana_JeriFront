@@ -229,9 +229,9 @@ const Header = () => {
             </Tooltip>
 
             <div
-              className={`absolute top-full right-1/2 translate-x-24 lg:translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
+              className={`absolute top-full right-1/2 translate-x-25 lg:translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
             >
-              <div className="absolute -top-3 right-20 lg:right-5 w-6 h-6 bg-white border-l border-t border-black/10 rotate-45"></div>
+              <div className="absolute -top-3 right-23 lg:right-5 w-6 h-6 bg-white border-l border-t border-black/10 rotate-45"></div>
 
               {usuario ? (
                 <div className="w-70 p-1">
