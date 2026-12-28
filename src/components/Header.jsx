@@ -46,7 +46,6 @@ const Header = () => {
   const [mounted, setMounted] = useState(false);
   const [ menu, setMenu ] = useState(false);
   const [openDrawerMenu, setOpenDrawerMenu] = useState(null);
-  const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function mostrarCarrinho() {
     setMostrarGaveta(true);
@@ -98,6 +97,10 @@ const Header = () => {
       },
     });
   }
+
+  useEffect(() => {
+    setTemMouse(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event) {
