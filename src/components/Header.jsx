@@ -46,6 +46,7 @@ const Header = () => {
   const [mounted, setMounted] = useState(false);
   const [ menu, setMenu ] = useState(false);
   const [openDrawerMenu, setOpenDrawerMenu] = useState(null);
+  const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function mostrarCarrinho() {
     setMostrarGaveta(true);
@@ -206,7 +207,7 @@ const Header = () => {
           </div>
 
           <div className="relative hidde lg:block" ref={loginRef}>
-            <Tooltip title="Meu perfil">
+            <Tooltip title={temMouse ? "Meu perfil" : ""}>
               {usuario ? (
                 <div
                   onClick={() => setMostrarLogin(!mostrarLogin)}
@@ -224,7 +225,7 @@ const Header = () => {
             </Tooltip>
 
             <div
-              className={`absolute top-full right-1/2 translate-x-23 lg:translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
+              className={`absolute top-full right-1/2 translate-x-24 lg:translate-x-8 mt-5 bg-white rounded-2xl shadow-2xl duration-200 border border-black/10 ${!mostrarLogin ? "opacity-0 invisible translate-y-2" : "opacity-100 visible translate-y-0"}`}
             >
               <div className="absolute -top-3 right-20 lg:right-5 w-6 h-6 bg-white border-l border-t border-black/10 rotate-45"></div>
 
@@ -378,7 +379,7 @@ const Header = () => {
           </div>
 
           <div className="relative">
-            <Tooltip title="Sacola">
+            <Tooltip title={temMouse ? "sacola" : ""}>
               <BiShoppingBag
                 size={24}
                 className="hover:text-verde duration-200 cursor-pointer"
@@ -414,7 +415,7 @@ const Header = () => {
         onClick={() => setMostrarGaveta(false)}
       ></div>
       <div
-        className={`z-10 w-[400px] h-screen bg-white fixed top-0 right-0 duration-200 ${
+        className={`z-10 w-[380px] h-screen bg-white fixed top-0 right-0 duration-200 ${
           mostrarGaveta ? "" : "opacity-0 invisible"
         }`}
       >
